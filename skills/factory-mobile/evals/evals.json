@@ -34,7 +34,8 @@
   ],
   "should_not_trigger": [
    "Add a CSS grid to the dashboard",
-   "Write the Ansible role"
+   "Write the Ansible role",
+   "Rename the swiftly helper"
   ]
  }
 }

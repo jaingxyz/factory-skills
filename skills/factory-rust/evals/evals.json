@@ -30,7 +30,8 @@
   ],
   "should_not_trigger": [
    "Update a markdown doc",
-   "Write a shell script"
+   "Write a shell script",
+   "Rename the crater report"
   ]
  }
 }

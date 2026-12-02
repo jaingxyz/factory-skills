@@ -31,7 +31,8 @@
    "fix round after a review"
   ],
   "should_not_trigger": [
-   "Add a new documentation page"
+   "Add a new documentation page",
+   "Install the new package into the venv"
   ]
  }
 }

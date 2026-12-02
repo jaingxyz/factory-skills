@@ -4,11 +4,11 @@ description: "Rust rules for the factory's Rust core and other Rust crates: form
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.0"
+  version: "1.0.1"
   kind: spoke
   role: builder
   sources: factory-lessons
-  trigger-keywords: rust|cargo|crate|clippy|tokio
+  trigger-keywords: (?<!\w)(?:rust|cargo|crate|clippy|tokio)(?!\w)
   trigger-files: \.rs$|Cargo\.(toml|lock)$
 ---
 

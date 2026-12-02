@@ -4,11 +4,11 @@ description: "Rules for shell scripts, launchd agents, Ansible, Kubernetes manif
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.0"
+  version: "1.0.1"
   kind: spoke
   role: builder
   sources: agent-skills-addy, general-practice, factory-lessons
-  trigger-keywords: ansible|launchd|launchagents?|plist|shell script|bash|kubernetes|k8s|helm|kubectl|docker|dockerfile|github actions|workflow|cron|systemd
+  trigger-keywords: (?<!\w)(?:ansible|launchd|launchagents?|plist|shell script|bash|kubernetes|k8s|helm|kubectl|docker|dockerfile|github actions?|cron|systemd)(?!\w)
   trigger-files: \.sh$|\.plist$|\.github/workflows/|(^|/)ansible/|Dockerfile|(^|/)(k8s|deploy|helm)/
 ---
 

@@ -35,7 +35,8 @@
   ],
   "should_not_trigger": [
    "Add a Python unit test only",
-   "Update the blog text"
+   "Update the blog text",
+   "Review the workflow of the team"
   ]
  }
 }

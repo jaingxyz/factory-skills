@@ -27,7 +27,7 @@ python -m pytest -q
 ```
 
 `tools/skill_validate.py` is an equivalent of `skills-ref validate` plus this repo's rules (licence, author,
-version, kind and sources metadata, evals, per-skill and worst-case token ceilings). `ci/validate.yml` is the GitHub Actions workflow that runs both; copy it to `.github/workflows/` (pushing a workflow file needs a token with the `workflow` scope). The factory that consumes this repo also runs the validator on the pinned checkout in its own test suite.
+version, kind and sources metadata, evals, per-skill and worst-case token ceilings). CI runs both on every push.
 `scripts/skill_copycheck.py` compares the skills with a checkout of any source for shared runs of words.
 
 ## Licence and sources

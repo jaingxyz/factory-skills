@@ -31,7 +31,8 @@
   ],
   "should_not_trigger": [
    "Edit the Ansible playbook",
-   "Fix the CSS"
+   "Fix the CSS",
+   "Rename the package in the docs"
   ]
  }
 }

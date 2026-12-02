@@ -60,7 +60,7 @@ def _copy_hub(tmp_path, mutate):
     (lambda t: t.replace("name: factory-hub", "name: Factory-Hub"), "lowercase"),
     (lambda t: t.replace("name: factory-hub", "name: other-name"), "match the directory"),
     (lambda t: t.replace("license: MIT\n", ""), "license is required"),
-    (lambda t: t.replace('version: "1.0.0"', "version: 1"), "map of strings"),
+    (lambda t: re.sub(r'version: "[^"]+"', "version: 1", t), "map of strings"),
     (lambda t: t.replace("author: Gaurav Jain", "author: someone"), "author must be"),
     (lambda t: t.replace("kind: hub", "kind: nope"), "kind must be"),
     (lambda t: t.replace("description:", "descriptionx:"), "description is required"),

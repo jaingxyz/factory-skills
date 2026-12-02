@@ -4,7 +4,7 @@ description: "Always-on working rules for every software factory build round: un
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.0"
+  version: "1.0.1"
   kind: hub
   sources: karpathy-guidelines, superpowers
 ---

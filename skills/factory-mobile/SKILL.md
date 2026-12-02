@@ -4,11 +4,11 @@ description: "Build or change iOS, Android or cross-platform mobile app screens 
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.0"
+  version: "1.0.1"
   kind: spoke
   role: builder
   sources: platform-design-skills, impeccable
-  trigger-keywords: ios|android|swiftui|swift|kotlin|jetpack|compose|react native|flutter|mobile app|xcode
+  trigger-keywords: (?<!\w)(?:ios|android|swiftui|swift|kotlin|jetpack|compose|react native|flutter|mobile app|xcode)(?!\w)
   trigger-files: \.(swift|kt|kts)$|Info\.plist|AndroidManifest\.xml|Podfile|build\.gradle
 ---
 

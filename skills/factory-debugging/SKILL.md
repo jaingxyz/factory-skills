@@ -4,11 +4,11 @@ description: "A disciplined loop for bugs, failing tests, stalls, flaky behavior
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.0"
+  version: "1.0.1"
   kind: spoke
   role: builder
   sources: superpowers
-  trigger-keywords: fix|bug|regression|stall\w*|crash\w*|flak(?:y|iness)|root cause|failing|broken|hang\w*|error
+  trigger-keywords: (?<!\w)(?:fix(?:es|ed|ing)?|bugs?|regressions?|stall\w*|crash\w*|flak(?:y|iness)|root cause|failing|broken|hang\w*|errors?)(?!\w)
   trigger-files: (?!)
 ---
 

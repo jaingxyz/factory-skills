@@ -4,11 +4,11 @@ description: "Python coding and testing rules for this factory's code: pytest ha
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.0"
+  version: "1.0.1"
   kind: spoke
   role: builder
   sources: factory-lessons
-  trigger-keywords: python|pytest|\.py\b
+  trigger-keywords: (?<!\w)(?:python|pytest)(?!\w)
   trigger-files: \.py$
 ---
 

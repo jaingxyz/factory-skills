@@ -4,11 +4,11 @@ description: "Security rules for code that handles input, secrets, authenticatio
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.0"
+  version: "1.0.1"
   kind: spoke
   role: builder
   sources: agent-skills-addy, general-practice
-  trigger-keywords: untrusted|user input|auth\w*|secrets?|tokens?|credentials?|passwords?|sanitiz\w*|leaks?|gitleaks|trufflehog|permissions?|sandbox\w*|crypto\w*|injection|ssrf|xss|csrf|encrypt\w*
+  trigger-keywords: (?<!\w)(?:untrusted|user input|auth(?:entic\w*|oriz\w*|n|z)?|secrets?|tokens?|credentials?|passwords?|sanitiz\w*|leaks?|gitleaks|trufflehog|permissions?|sandbox\w*|crypto\w*|injection|ssrf|xss|csrf|encrypt\w*)(?!\w)
   trigger-files: (auth|secret|credential|token|security|sandbox)[^/]*\.(py|rs|sh|js|ts)$
 ---
 

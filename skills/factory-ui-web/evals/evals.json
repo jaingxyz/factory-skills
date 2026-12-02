@@ -34,7 +34,8 @@
   ],
   "should_not_trigger": [
    "Refactor the queue module in factory/queue/store.py",
-   "Update the design doc section 5"
+   "Update the design doc section 5",
+   "Build the installer package and require a guide"
   ]
  }
 }

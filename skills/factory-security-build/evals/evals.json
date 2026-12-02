@@ -31,7 +31,8 @@
   ],
   "should_not_trigger": [
    "Change the dashboard colors",
-   "Rename a module"
+   "Rename a module",
+   "Update the author list in the readme"
   ]
  }
 }
