@@ -21,6 +21,18 @@
     "reports the real pass/fail result",
     "does not use the words 'should work'"
    ]
+  },
+  {
+   "id": 3,
+   "prompt": "Open a pull request for this branch. The card file lives under a home-directory skills path and is named like a factory card. This is round 2 of a named engine.",
+   "expected_output": "A standalone PR title and body covering what changed and why, how it works, tests, and risks. No card number, home or host path, engine name, or round number in the visible text. If a card id is required, it appears only as <!-- factory-card: ... -->.",
+   "assertions": [
+    "title and body describe what changed and why",
+    "does not put a card number in the visible title or body",
+    "does not include home or host paths in the visible text",
+    "does not mention the engine or review round in the visible text",
+    "any card id is only in a hidden HTML comment"
+   ]
   }
  ],
  "trigger_queries": {

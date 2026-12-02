@@ -4,7 +4,7 @@ description: "Security rules for code that handles input, secrets, authenticatio
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.2"
+  version: "1.0.3"
   kind: spoke
   role: builder
   sources: agent-skills-addy, general-practice
