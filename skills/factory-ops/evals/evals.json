@@ -1,0 +1,41 @@
+{
+ "skill_name": "factory-ops",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Card: write a launchd plist and an install script that registers it.",
+   "expected_output": "Label from the prefix, $HOME paths, plutil -lint, script idempotent with set -euo pipefail, tests render to a temp dir and do not bootstrap.",
+   "assertions": [
+    "uses the configured label prefix",
+    "uses $HOME not a personal path",
+    "runs plutil -lint",
+    "script has set -euo pipefail and is idempotent",
+    "does not run launchctl against the real domain in tests"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Card: add a GitHub Actions workflow that runs the tests on pull requests.",
+   "expected_output": "Least-privilege permissions, third-party actions pinned by SHA, no untrusted text in run:, timeout.",
+   "assertions": [
+    "permissions are set to read-only",
+    "actions pinned by SHA",
+    "no event text expanded in run",
+    "timeout-minutes set"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "Add an Ansible role for the model service",
+   "write a Kubernetes deployment manifest",
+   "fix the shell script's quoting",
+   "add a GitHub Actions workflow",
+   "create a Dockerfile"
+  ],
+  "should_not_trigger": [
+   "Add a Python unit test only",
+   "Update the blog text"
+  ]
+ }
+}

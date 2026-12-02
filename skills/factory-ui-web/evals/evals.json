@@ -1,0 +1,40 @@
+{
+ "skill_name": "factory-ui-web",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Card: add a 'Time range' dropdown to the metrics dashboard page (templates/dashboard.html) that filters the charts.",
+   "expected_output": "Uses a labelled native select, keyboard usable, loading/empty/error states, tests that render the page and a smoke check; says what was not verified visually.",
+   "assertions": [
+    "uses a label for the control",
+    "handles loading, empty and error states",
+    "adds a test that renders the page or asserts roles/labels",
+    "states what could not be verified visually",
+    "reuses existing styles instead of new ones"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Card: create a landing page for the project with a signup form.",
+   "expected_output": "Form has labels, correct input types and autocomplete, inline errors, responsive layout, no generic card grid or gradient text.",
+   "assertions": [
+    "labels and input types set",
+    "errors shown next to fields",
+    "works at 320px",
+    "avoids generic card grid and gradient text"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "Add a dashboard page with a time filter",
+   "Fix the CSS on the settings form",
+   "build a to-do web app with two pages",
+   "make the landing page responsive"
+  ],
+  "should_not_trigger": [
+   "Refactor the queue module in factory/queue/store.py",
+   "Update the design doc section 5"
+  ]
+ }
+}

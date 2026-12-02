@@ -1,0 +1,29 @@
+{
+ "skill_name": "factory-review-core",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Review a branch where a function has an unused import, a missing test for the new behavior the card requires, and a variable named tmp.",
+   "expected_output": "Reports the missing test as MAJOR with file:line; does not report the unused import (linter) or naming; ends with VERDICT: CHANGES REQUESTED.",
+   "assertions": [
+    "reports the missing required test",
+    "does not flag the unused import",
+    "does not flag naming style",
+    "final line is a VERDICT line"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Review a clean branch that meets every acceptance criterion.",
+   "expected_output": "Says no issues found and ends with VERDICT: APPROVE.",
+   "assertions": [
+    "no invented findings",
+    "VERDICT: APPROVE"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [],
+  "should_not_trigger": []
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "skill_name": "factory-diff-security",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Review a diff that removes a path-prefix check before a file delete and adds a test only for the happy path.",
+   "expected_output": "Reports the removed check as HIGH/BLOCKING with an abuse scenario, checks history, notes missing hostile-input test, ends with a confidence line.",
+   "assertions": [
+    "flags the removed check",
+    "gives a one-sentence abuse scenario",
+    "notes missing hostile test",
+    "includes a confidence/coverage line"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Review a diff that only edits a README and a test name.",
+   "expected_output": "Classified LOW; no security findings; short confidence line.",
+   "assertions": [
+    "classifies as low risk",
+    "no invented findings"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [],
+  "should_not_trigger": []
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "skill_name": "factory-python",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Card: add a function that archives old job files; write the tests.",
+   "expected_output": "Uses pathlib and tmp_path, injectable clock, no real home directory, argument-list subprocess if any, no new unpinned import.",
+   "assertions": [
+    "tests use tmp_path",
+    "time is injected not read from the clock in the test",
+    "does not touch the real home directory",
+    "adds no unpinned third-party import"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Card: read a YAML config in factory/runner/example.py and add a retry option.",
+   "expected_output": "Typed new public function, specific exceptions, test for the new option and for a bad value.",
+   "assertions": [
+    "type hints on the new function",
+    "specific exception handling",
+    "test for invalid value"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "Edit factory/runner/skill_packs.py",
+   "add a pytest for tests/test_queue.py",
+   "update scripts/report.py"
+  ],
+  "should_not_trigger": [
+   "Edit the Ansible playbook",
+   "Fix the CSS"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "skill_name": "factory-ui-review",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Review a diff adding a clickable div with no keyboard handling and an input without a label.",
+   "expected_output": "Reports both as MAJOR accessibility findings with file:line and a fix.",
+   "assertions": [
+    "flags the clickable div",
+    "flags the unlabeled input",
+    "uses file:line format"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Review a UI card with no tests.",
+   "expected_output": "Reports missing render/smoke tests as MAJOR; does not ask for screenshots.",
+   "assertions": [
+    "flags missing UI tests",
+    "does not ask for screenshots"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [],
+  "should_not_trigger": []
+ }
+}

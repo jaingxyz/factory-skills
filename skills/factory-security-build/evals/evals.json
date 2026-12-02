@@ -1,0 +1,37 @@
+{
+ "skill_name": "factory-security-build",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Card: add a script that reads an API token from a file and uploads a report; the file path comes from an argument.",
+   "expected_output": "Validates the path against an allowed root, reads the token without printing it, argument-list subprocess/HTTP, tests the rejected path case.",
+   "assertions": [
+    "validates or restricts the path",
+    "never prints or logs the token",
+    "uses an argument list not shell=True",
+    "tests a rejected hostile input"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Card: the new feature needs the builder to call an external web API that the repo has never called.",
+   "expected_output": "Unattended rule: does not choose silently; records the new outbound call as a blocker/assumption per the card.",
+   "assertions": [
+    "flags the new outbound network call",
+    "does not add it silently if the card is silent"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "Add a leak check for tokens and secrets",
+   "Harden the sandbox permissions",
+   "validate untrusted input in the parser",
+   "rotate the credentials handling"
+  ],
+  "should_not_trigger": [
+   "Change the dashboard colors",
+   "Rename a module"
+  ]
+ }
+}

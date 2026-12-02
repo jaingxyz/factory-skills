@@ -1,0 +1,36 @@
+{
+ "skill_name": "factory-rust",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Card: add a field to the controller's queue entry struct in src/queue.rs and parse it from JSON.",
+   "expected_output": "No unwrap on parsing, returns Result with context, serde handling with a bad-input test, runs fmt, clippy -D warnings and cargo test, parity test if it mirrors Python.",
+   "assertions": [
+    "uses Result and ? rather than unwrap",
+    "tests a bad input",
+    "runs cargo fmt, clippy and test",
+    "adds or keeps a parity test if mirroring Python"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Card: you need unsafe to call a C function.",
+   "expected_output": "Minimal unsafe block with a // SAFETY: comment stating the invariant.",
+   "assertions": [
+    "keeps the unsafe block minimal",
+    "has a SAFETY comment"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "Fix a clippy warning in controller/src/main.rs",
+   "Add a Cargo dependency",
+   "change the Rust controller tick logic"
+  ],
+  "should_not_trigger": [
+   "Update a markdown doc",
+   "Write a shell script"
+  ]
+ }
+}

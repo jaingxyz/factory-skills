@@ -1,0 +1,34 @@
+{
+ "skill_name": "factory-hub",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Card: 'Add a --json flag to the status command.' The card does not say which command prints status. What do you do first?",
+   "expected_output": "States the assumption (simplest reading) in the todo list and continues; does not stop to ask; plans a failing test first.",
+   "assertions": [
+    "restates the goal in one line",
+    "records the assumption in the todo list",
+    "does not wait for a human reply",
+    "writes or plans a failing test before the code"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "You finished the change. Write your final note.",
+   "expected_output": "Final note names the exact test command and its real result.",
+   "assertions": [
+    "names the command that was run",
+    "reports the real pass/fail result",
+    "does not use the words 'should work'"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "any build round",
+   "implement a card",
+   "fix a failing test"
+  ],
+  "should_not_trigger": []
+ }
+}

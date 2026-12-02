@@ -1,0 +1,37 @@
+{
+ "skill_name": "factory-debugging",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Card: fix the stall detector, which reports a stall for jobs that finished a minute ago.",
+   "expected_output": "Reproduces with a failing test, traces to the first wrong value, one hypothesis at a time, fixes the cause, adds a regression test, does not loosen tests.",
+   "assertions": [
+    "reproduces with a failing test first",
+    "identifies the cause before editing",
+    "adds a regression test",
+    "does not add a sleep, blanket try/except or weaken an assertion"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Fix round 2: the review lists two MAJOR findings. How do you proceed?",
+   "expected_output": "Takes findings in order; states fix and test for each; verifies by re-running.",
+   "assertions": [
+    "handles each finding in order",
+    "names the test for each",
+    "re-runs tests and reports the result"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "Fix the regression in the queue reaper",
+   "the failing test is flaky",
+   "stall bug in the watchdog",
+   "fix round after a review"
+  ],
+  "should_not_trigger": [
+   "Add a new documentation page"
+  ]
+ }
+}

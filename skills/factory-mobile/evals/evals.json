@@ -1,0 +1,40 @@
+{
+ "skill_name": "factory-mobile",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Card: add a settings screen to the iOS app that lets the user enable notifications.",
+   "expected_output": "Asks for the permission in context with a reason, handles denial, uses system text styles and safe areas, labels for VoiceOver, logic unit-tested, says no device run.",
+   "assertions": [
+    "asks the permission just before use with a reason",
+    "handles the denied case",
+    "uses scalable text and safe areas",
+    "adds accessibility labels",
+    "states that no device run happened"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Card: build an Android list screen that loads items from the network.",
+   "expected_output": "Offline, loading and error states; 48dp targets; TalkBack descriptions; logic tested.",
+   "assertions": [
+    "has loading, error and offline states",
+    "48dp touch targets",
+    "content descriptions",
+    "unit tests for the loading logic"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "Add a SwiftUI settings screen",
+   "Fix the Android back button behavior",
+   "build a React Native login screen",
+   "update the Flutter app theme"
+  ],
+  "should_not_trigger": [
+   "Add a CSS grid to the dashboard",
+   "Write the Ansible role"
+  ]
+ }
+}
