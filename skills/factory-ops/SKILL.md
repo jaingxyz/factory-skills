@@ -4,7 +4,7 @@ description: "Rules for shell scripts, launchd agents, Ansible, Kubernetes manif
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.2"
+  version: "1.0.3"
   kind: spoke
   role: builder
   sources: agent-skills-addy, general-practice, factory-lessons

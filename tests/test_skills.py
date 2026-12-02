@@ -86,6 +86,16 @@ def test_validator_flags_over_budget_tree(tmp_path):
     assert any("worst-case builder" in e for e in sv.validate_tree(tree, {"builder_max_tokens": 500}))
 
 
+
+def test_hub_requires_standalone_pr_descriptions():
+    text = (ROOT / "factory-hub" / "SKILL.md").read_text(encoding="utf-8")
+    _, body = sv.split_frontmatter(text)
+    assert "PRs stand alone" in body
+    assert "<!-- factory-card:" in body
+    assert "home or host paths" in body
+    assert "engine/round" in body
+
+
 def test_worst_case_prompts_fit_the_ceilings():
     hub = sv._sizes(ROOT / "factory-hub", False)
     two = sorted((sv._sizes(ROOT / n, False) for n in SPOKES), reverse=True)[:2]

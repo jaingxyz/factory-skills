@@ -4,7 +4,7 @@ description: "Build or change web user interfaces (HTML, CSS, JS/TS components, 
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.2"
+  version: "1.0.3"
   kind: spoke
   role: builder
   sources: web-interface-guidelines, agent-skills-addy, impeccable, claude-frontend-design
