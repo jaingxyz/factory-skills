@@ -4,7 +4,7 @@ description: "Build or change iOS, Android or cross-platform mobile app screens 
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.1"
+  version: "1.0.2"
   kind: spoke
   role: builder
   sources: platform-design-skills, impeccable

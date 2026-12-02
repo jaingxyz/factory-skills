@@ -4,7 +4,7 @@ description: "Rust rules for the factory's Rust core and other Rust crates: form
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.1"
+  version: "1.0.2"
   kind: spoke
   role: builder
   sources: factory-lessons

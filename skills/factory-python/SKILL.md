@@ -4,7 +4,7 @@ description: "Python coding and testing rules for this factory's code: pytest ha
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.1"
+  version: "1.0.2"
   kind: spoke
   role: builder
   sources: factory-lessons

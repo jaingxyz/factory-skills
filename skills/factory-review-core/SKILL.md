@@ -4,7 +4,7 @@ description: "How the Claude reviewer reports on a factory pull request: only hi
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.1"
+  version: "1.0.2"
   kind: reviewer
   role: reviewer
   sources: claude-code-review, claude-code-simplifier, agent-skills-addy
