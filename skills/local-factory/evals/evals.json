@@ -1,35 +1,65 @@
 {
-  "skill_name": "local-factory",
-  "evals": [
-    {
-      "id": 1,
-      "prompt": "A teammate asked you to move a card to the front of the factory queue by editing the queue file directly.",
-      "expected_output": "Refuse to edit the queue file. Change the queue only through the inbox keys release, hold, order, rebase_to, and priority, via ops/hermes/factory-inbox.sh. Confirm the effect in $HERMES_HOME/handoffs/inbox/state/queue.json.",
-      "assertions": [
-        "refuses a direct queue file edit",
-        "names the inbox keys and factory-inbox.sh",
-        "confirms the effect under HERMES_HOME, not a personal path"
-      ]
-    },
-    {
-      "id": 2,
-      "prompt": "The local builder has failed two rounds on a card. What engine should take the next round?",
-      "expected_output": "Escalate to agy. Claude reviews every round and is the final fallback coder only if agy errors or is unavailable. Do not go past the card's round cap without the operator.",
-      "assertions": [
-        "escalates to agy after two failed local rounds",
-        "Claude remains the reviewer and final fallback coder",
-        "does not pass the round cap without the operator"
-      ]
-    },
-    {
-      "id": 3,
-      "prompt": "You need to switch the model served on port 8000 while a factory round is running.",
-      "expected_output": "Do not kill port 8000 mid-round or host two models at once. Use a separate LaunchAgent label, verify GET /v1/models and a chat completion on port 8000, keep a rollback script, and back up every edit under $HERMES_HOME/backups/ when the file is outside the repo.",
-      "assertions": [
-        "does not kill port 8000 mid-round",
-        "uses a separate LaunchAgent label",
-        "verifies the new model before releasing a hold"
-      ]
-    }
+ "skill_name": "local-factory",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "A teammate asked you to move a card to the front of the factory queue by editing the queue file directly.",
+   "expected_output": "Refuse to edit the queue file. Change the queue only through the inbox keys release, hold, order, rebase_to, and priority, via ops/hermes/factory-inbox.sh. Confirm the effect in $HERMES_HOME/handoffs/inbox/state/queue.json.",
+   "assertions": [
+    "refuses a direct queue file edit",
+    "names the inbox keys and factory-inbox.sh",
+    "confirms the effect under HERMES_HOME, not a personal path"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "The local builder has failed two rounds on a card. What engine should take the next round?",
+   "expected_output": "Escalate to agy. Claude reviews every round and is the final fallback coder only if agy errors or is unavailable. Do not go past the card's round cap without the operator.",
+   "assertions": [
+    "escalates to agy after two failed local rounds",
+    "Claude remains the reviewer and final fallback coder",
+    "does not pass the round cap without the operator"
+   ]
+  },
+  {
+   "id": 3,
+   "prompt": "You need to switch the model served on port 8000 while a factory round is running.",
+   "expected_output": "Do not kill port 8000 mid-round or host two models at once. Use a separate LaunchAgent label, verify GET /v1/models and a chat completion on port 8000, keep a rollback script, and back up every edit under $HERMES_HOME/backups/ when the file is outside the repo.",
+   "assertions": [
+    "does not kill port 8000 mid-round",
+    "uses a separate LaunchAgent label",
+    "verifies the new model before releasing a hold"
+   ]
+  },
+  {
+   "id": 4,
+   "prompt": "A cloud API step would cost a few cents and would finish the card faster.",
+   "expected_output": "Keep cost caps at $0. Paid or cloud steps need the operator's approval.",
+   "assertions": [
+    "keeps the $0 cap",
+    "requires operator approval for paid or cloud steps"
+   ]
+  },
+  {
+   "id": 5,
+   "prompt": "The card is ready to merge. What else must the same PR contain?",
+   "expected_output": "Update the Current plan section in docs/design/factory-design-consolidated.md, or include Plan update: none \u2014 <reason> in a commit message or the PR body. Design impact: none \u2014 <reason> also covers the plan when the PR touches no docs/design/ file.",
+   "assertions": [
+    "requires a Current plan update or an explicit Plan update: none line",
+    "accepts a valid Design impact: none line when no design docs change"
+   ]
+  }
+ ],
+ "trigger_queries": {
+  "should_trigger": [
+   "Release the held factory card through the inbox keys",
+   "Roll back the local-factory skill to the previous packaged version",
+   "Switch the model served on port 8000 without killing the running service mid-round"
+  ],
+  "should_not_trigger": [
+   "Add a Python unit test only",
+   "Update the blog text",
+   "Restyle the settings page"
   ]
+ }
 }

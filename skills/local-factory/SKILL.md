@@ -1,13 +1,6 @@
 ---
 name: local-factory
-description: >
-  Default skill for a fresh local-llm-software-factory / Hermes setup.
-  Use when starting any factory build, plan, review, queue change, model
-  switch, status report, card finish, plan update, skill promotion, or rollback — even
-  if the request does not name the skill. It encodes the standing factory
-  rules (inbox-only queue changes, Hermes with agy fallback and Claude review, $0 caps,
-  host safety, model switches, records, and card size) and a versioned
-  Learned section that may improve through the promote loop.
+description: "Operator skill for running a local-llm-software-factory / Hermes setup, not a builder or reviewer sheet. Use when operating the factory itself: a queue change, model switch, status report, skill promotion, rollback, plan update, or a factory build/plan/review round. It encodes the standing rules (inbox-only queue changes, Hermes with agy fallback and Claude review, $0 caps, host safety, model switches, records, and card size) and a versioned Learned section."
 license: MIT
 metadata:
   author: Gaurav Jain
@@ -21,10 +14,11 @@ metadata:
 This is packaged baseline v3 of the operator skill. The factory installs it
 with the factory-builder profile by `ops/install.sh`
 (the Hermes builder install module). Paths under the Hermes
-home directory are written as `$HERMES_HOME/...`. Set `HERMES_HOME` to that
-directory (the one that contains `config.yaml`). It never overwrites
-`$HERMES_HOME/config.yaml`. Re-running install is idempotent and backs up any
-file it replaces under `$HERMES_HOME/backups/`.
+home directory are written as `$HERMES_HOME/...`. `HERMES_HOME` must be set to
+that directory (the one that contains `config.yaml`); do not expand these
+paths with it unset. It never overwrites `$HERMES_HOME/config.yaml`. Re-running
+install is idempotent and backs up any file it replaces under
+`$HERMES_HOME/backups/`.
 
 It follows the Agent Skills layout: this file stays concise; read the
 linked reference only when that work is in front of you.

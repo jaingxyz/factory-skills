@@ -108,8 +108,23 @@ def test_worst_case_prompts_fit_the_ceilings():
     for n in OPERATORS:
         body = sv._sizes(ROOT / n, False)
         assert body <= sv.LIMITS["operator_max_tokens"]
-        # operator skills are not part of the builder or reviewer prompt budgets
         assert _meta(n)["kind"] == "operator"
+
+
+def test_operator_skills_are_excluded_from_builder_and_reviewer_budgets(tmp_path):
+    """validate_tree's worst-case totals must ignore operator skills, even large ones."""
+    import shutil
+    tree = tmp_path / "skills"
+    shutil.copytree(ROOT, tree)
+    assert sv.validate_tree(tree) == []
+    skill = tree / "local-factory" / "SKILL.md"
+    pad = "word " * 8000
+    skill.write_text(skill.read_text() + "\n" + pad)
+    assert sv.tokens(pad) > sv.LIMITS["builder_max_tokens"]
+    assert sv.tokens(pad) > sv.LIMITS["reviewer_max_tokens"]
+    # Lift only the operator ceiling so a huge operator body is still valid as a
+    # skill; the builder and reviewer budgets must stay clean.
+    assert sv.validate_tree(tree, {"operator_max_tokens": 100_000}) == []
 
 
 # --- evals -------------------------------------------------------------------------------------------------------

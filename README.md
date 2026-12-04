@@ -12,9 +12,10 @@ gets more than about 2,100 tokens of skill text per card). The operator skill is
 | `factory-review-core`, `factory-diff-security`, `factory-ui-review` | reviewer | the review model |
 | `local-factory` | operator (packaged baseline v3) | the factory runner / Hermes operator |
 
-Each skill is a directory under `skills/` with a `SKILL.md`, `evals/evals.json` (test prompts, assertions and
-trigger queries), and for spokes an optional fuller variant in `references/claude.md` for larger models.
-`local-factory` also ships `references/` procedures and `scripts/status` / `scripts/rollback` wrappers.
+Each skill is a directory under `skills/` with a `SKILL.md` and `evals/evals.json` (test prompts and
+assertions). Spokes also include trigger queries, and may ship a fuller variant in `references/claude.md`
+for larger models. `local-factory` ships procedures in `references/`, operator wrappers in `scripts/`, and
+trigger queries that should (and should not) activate it.
 
 ## Use
 

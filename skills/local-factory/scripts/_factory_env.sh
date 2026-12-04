@@ -2,15 +2,20 @@
 # and the factory Python, then leaves R and PY set. Never uses the system
 # python3 (3.9 on macOS) by default — that interpreter has no factory package.
 #
-# Resolution order for the checkout: FACTORY_ROOT, then a walk up from this
-# script looking for factory/learn/local_factory_skill.py.
+# Resolution order for the checkout: FACTORY_ROOT, a walk up from this
+# script looking for factory/learn/local_factory_skill.py, then
+# $HOME/code/local-llm-software-factory if that tree exists.
 # Resolution order for Python: FACTORY_PYTHON, then $HOME/.venvs/factory/bin/python.
 
 _factory_here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+_factory_is_root() {
+  [ -f "$1/factory/learn/local_factory_skill.py" ]
+}
+
 _factory_find_root() {
   if [ -n "${FACTORY_ROOT:-}" ]; then
-    if [ -d "${FACTORY_ROOT}/factory/learn" ]; then
+    if _factory_is_root "${FACTORY_ROOT}"; then
       printf '%s\n' "${FACTORY_ROOT}"
       return 0
     fi
@@ -21,11 +26,15 @@ _factory_find_root() {
   local i
   for i in 1 2 3 4 5 6 7 8; do
     d="$(cd "$d/.." && pwd)" || return 1
-    if [ -f "$d/factory/learn/local_factory_skill.py" ]; then
+    if _factory_is_root "$d"; then
       printf '%s\n' "$d"
       return 0
     fi
   done
+  if _factory_is_root "${HOME}/code/local-llm-software-factory"; then
+    printf '%s\n' "${HOME}/code/local-llm-software-factory"
+    return 0
+  fi
   return 1
 }
 

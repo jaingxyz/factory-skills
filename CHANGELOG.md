@@ -2,9 +2,10 @@
 
 ## 1.1.0 — 2026-12-03
 
-- Add `local-factory`, an operator skill (packaged baseline v3) for running a
-  local-llm-software-factory / Hermes setup: inbox-only queue changes, engine
-  routing, host safety, plan updates, versioning and rollback.
+- Add `local-factory`, an operator skill for running a local-llm-software-factory
+  / Hermes setup: inbox-only queue changes, engine routing, host safety, plan
+  updates, versioning and rollback. Pack version 1.1.0 ships packaged baseline v3
+  of that skill (its own v1 / v2 / v3 history is in `skills/local-factory/CHANGELOG.md`).
 - Validator: allow `kind: operator` with its own token ceiling. Operator skills
   are not part of the builder or reviewer prompt budgets.
 
