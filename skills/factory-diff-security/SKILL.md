@@ -4,7 +4,7 @@ description: "A security-focused pass over a code diff for the Claude reviewer: 
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.3"
+  version: "1.1.0"
   kind: reviewer
   role: reviewer
   sources: general-practice

@@ -17,7 +17,8 @@ ROOT = REPO / "skills"
 SPOKES = ["factory-ui-web", "factory-mobile", "factory-security-build", "factory-python", "factory-rust",
           "factory-ops", "factory-debugging"]
 REVIEWERS = ["factory-review-core", "factory-diff-security", "factory-ui-review"]
-ALL = ["factory-hub"] + SPOKES + REVIEWERS
+OPERATORS = ["local-factory"]
+ALL = ["factory-hub"] + SPOKES + REVIEWERS + OPERATORS
 
 
 def _meta(name):
@@ -37,6 +38,7 @@ def test_expected_skills_present_and_one_hub():
     assert [n for n, k in kinds.items() if k == "hub"] == ["factory-hub"]
     assert sorted(n for n, k in kinds.items() if k == "spoke") == sorted(SPOKES)
     assert sorted(n for n, k in kinds.items() if k == "reviewer") == sorted(REVIEWERS)
+    assert sorted(n for n, k in kinds.items() if k == "operator") == sorted(OPERATORS)
 
 
 def test_skills_ref_validate_if_installed():
@@ -103,6 +105,26 @@ def test_worst_case_prompts_fit_the_ceilings():
     assert hub <= sv.LIMITS["hub_max_tokens"] + 20  # header line included
     for n in SPOKES:
         assert (ROOT / n / "references" / "claude.md").is_file(), n
+    for n in OPERATORS:
+        body = sv._sizes(ROOT / n, False)
+        assert body <= sv.LIMITS["operator_max_tokens"]
+        assert _meta(n)["kind"] == "operator"
+
+
+def test_operator_skills_are_excluded_from_builder_and_reviewer_budgets(tmp_path):
+    """validate_tree's worst-case totals must ignore operator skills, even large ones."""
+    import shutil
+    tree = tmp_path / "skills"
+    shutil.copytree(ROOT, tree)
+    assert sv.validate_tree(tree) == []
+    skill = tree / "local-factory" / "SKILL.md"
+    pad = "word " * 8000
+    skill.write_text(skill.read_text() + "\n" + pad)
+    assert sv.tokens(pad) > sv.LIMITS["builder_max_tokens"]
+    assert sv.tokens(pad) > sv.LIMITS["reviewer_max_tokens"]
+    # Lift only the operator ceiling so a huge operator body is still valid as a
+    # skill; the builder and reviewer budgets must stay clean.
+    assert sv.validate_tree(tree, {"operator_max_tokens": 100_000}) == []
 
 
 # --- evals -------------------------------------------------------------------------------------------------------

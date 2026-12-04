@@ -2,7 +2,7 @@
 
 The skills in this directory (`factory-hub`, `factory-ui-web`, `factory-mobile`, `factory-security-build`,
 `factory-python`, `factory-rust`, `factory-ops`, `factory-debugging`, `factory-review-core`,
-`factory-diff-security`, `factory-ui-review`) are written by Gaurav Jain and released under the MIT licence of
+`factory-diff-security`, `factory-ui-review`, `local-factory`) are written by Gaurav Jain and released under the MIT licence of
 this repository. They follow the open Agent Skills format (https://agentskills.io/specification).
 
 They were informed by the public work listed below. **No text is copied.** "Ideas" means a practice was
@@ -23,7 +23,7 @@ consecutive words; the check is repeatable with the commands in `docs/design/ski
 | `claude-code-review` | claude-plugins-official, plugins/code-review | Anthropic | https://github.com/anthropics/claude-plugins-official | 6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc | Apache-2.0 | factory-review-core | ideas (report only high-signal, validated findings) |
 | `claude-code-simplifier` | claude-plugins-official, plugins/code-simplifier | Anthropic | https://github.com/anthropics/claude-plugins-official | 6a2c7ba960b7d37968f4ed4ea58487ce9989b4dc | Apache-2.0 | factory-review-core | ideas |
 | `general-practice` | Public standards and common practice: OWASP guidance, WCAG 2.x, GitHub's Actions security hardening guidance, standard secure-code-review method | various | n/a | n/a | n/a (facts and methods, not text) | factory-security-build, factory-ops, factory-diff-security | facts |
-| `factory-lessons` | This factory's own repo history and review findings | Gaurav Jain | n/a (the factory's own project history) | n/a | MIT | factory-python, factory-rust, factory-ops | original |
+| `factory-lessons` | This factory's own repo history and review findings | Gaurav Jain | n/a (the factory's own project history) | n/a | MIT | factory-python, factory-rust, factory-ops, local-factory | original |
 
 ## Read, not used as a source
 These were reviewed during design and deliberately **not** drawn on, for licence or fit reasons:

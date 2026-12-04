@@ -3,7 +3,7 @@
 
 Equivalent to ``skills-ref validate`` with only PyYAML as a dependency, plus this repo's own rules:
 required metadata, a licence, evals per skill, and token ceilings (per skill and for the worst case a
-builder or reviewer prompt can reach). Exits non-zero and lists every problem.
+builder or reviewer prompt can reach). Operator skills have their own ceiling and are not part of those prompt budgets. Exits non-zero and lists every problem.
 
     python tools/skill_validate.py skills
 """
@@ -21,11 +21,12 @@ import yaml
 NAME_MAX, DESC_MAX, COMPAT_MAX, BODY_MAX_LINES = 64, 1024, 500, 500
 ALLOWED = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 REQUIRED_META = ("author", "version", "kind", "sources")
-KINDS = ("hub", "spoke", "reviewer")
+KINDS = ("hub", "spoke", "reviewer", "operator")
 LIMITS: Dict[str, int] = {
     "hub_max_tokens": 450,             # always-on hub body
     "spoke_max_tokens": 900,           # one spoke body
     "reviewer_skill_max_tokens": 2000,  # one reviewer skill body
+    "operator_max_tokens": 3000,       # operator skill body (not in builder/reviewer prompts)
     "claude_ref_max_tokens": 2500,     # one references/claude.md
     "builder_max_tokens": 2100,        # worst case for a local builder: hub + the two largest spokes
     "claude_builder_max_tokens": 6000,  # worst case for a Claude builder: hub + two largest spokes, with references
@@ -102,7 +103,7 @@ def validate_skill(d: Path, limits: Optional[Dict[str, int]] = None) -> List[str
         errs.append(f"{d.name}: metadata.kind must be one of {KINDS}")
     if len(body.splitlines()) > BODY_MAX_LINES:
         errs.append(f"{d.name}: SKILL.md body over {BODY_MAX_LINES} lines")
-    cap = {"hub": lim["hub_max_tokens"], "spoke": lim["spoke_max_tokens"], "reviewer": lim["reviewer_skill_max_tokens"]}.get(kind)
+    cap = {"hub": lim["hub_max_tokens"], "spoke": lim["spoke_max_tokens"], "reviewer": lim["reviewer_skill_max_tokens"], "operator": lim["operator_max_tokens"]}.get(kind)
     if cap and tokens(body) > cap:
         errs.append(f"{d.name}: SKILL.md body is {tokens(body)} tokens, ceiling {cap}")
     ref = d / "references" / "claude.md"

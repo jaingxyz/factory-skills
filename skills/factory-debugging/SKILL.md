@@ -4,7 +4,7 @@ description: "A disciplined loop for bugs, failing tests, stalls, flaky behavior
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.3"
+  version: "1.1.0"
   kind: spoke
   role: builder
   sources: superpowers

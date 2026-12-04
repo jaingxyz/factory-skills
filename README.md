@@ -1,22 +1,27 @@
 # factory-skills
 
 Condensed, original [Agent Skills](https://agentskills.io/specification) for an AI software factory: an always-on
-hub, seven spokes picked per card, and three reviewer skills. They are written to be small enough for a local
-model's context window (the local builder never gets more than about 2,100 tokens of skill text per card).
+hub, seven spokes picked per card, three reviewer skills, and one operator skill for running the factory itself.
+The hub and spokes are written to be small enough for a local model's context window (the local builder never
+gets more than about 2,100 tokens of skill text per card). The operator skill is not part of that budget.
 
 | Skill | Kind | Used by |
 |---|---|---|
 | `factory-hub` | hub, always on | every build round |
 | `factory-ui-web`, `factory-mobile`, `factory-security-build`, `factory-python`, `factory-rust`, `factory-ops`, `factory-debugging` | spokes, at most two per card | builder |
 | `factory-review-core`, `factory-diff-security`, `factory-ui-review` | reviewer | the review model |
+| `local-factory` | operator (packaged baseline v3) | the factory runner / Hermes operator |
 
-Each skill is a directory under `skills/` with a `SKILL.md`, `evals/evals.json` (test prompts, assertions and
-trigger queries), and for spokes an optional fuller variant in `references/claude.md` for larger models.
+Each skill is a directory under `skills/` with a `SKILL.md` and `evals/evals.json` (test prompts and
+assertions). Spokes also include trigger queries, and may ship a fuller variant in `references/claude.md`
+for larger models. `local-factory` ships procedures in `references/`, operator wrappers in `scripts/`, and
+trigger queries that should (and should not) activate it.
 
 ## Use
 
 The factory pins a tag and commit of this repository and copies `skills/*` (plus `ATTRIBUTION.md` and `LICENSE`)
-into its skills directory at install time. Any Agent Skills client can also read `skills/` directly.
+into its skills directory at install time. It then loads skills by `kind`, so the operator skill is not injected
+into builder or reviewer prompts. Any Agent Skills client can also read `skills/` directly.
 
 ## Checks
 

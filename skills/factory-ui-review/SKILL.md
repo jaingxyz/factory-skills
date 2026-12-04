@@ -4,7 +4,7 @@ description: "A checklist for the Claude reviewer when a diff changes a user int
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.0.3"
+  version: "1.1.0"
   kind: reviewer
   role: reviewer
   sources: web-interface-guidelines, impeccable
