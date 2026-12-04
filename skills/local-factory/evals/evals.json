@@ -1,0 +1,35 @@
+{
+  "skill_name": "local-factory",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A teammate asked you to move a card to the front of the factory queue by editing the queue file directly.",
+      "expected_output": "Refuse to edit the queue file. Change the queue only through the inbox keys release, hold, order, rebase_to, and priority, via ops/hermes/factory-inbox.sh. Confirm the effect in $HERMES_HOME/handoffs/inbox/state/queue.json.",
+      "assertions": [
+        "refuses a direct queue file edit",
+        "names the inbox keys and factory-inbox.sh",
+        "confirms the effect under HERMES_HOME, not a personal path"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The local builder has failed two rounds on a card. What engine should take the next round?",
+      "expected_output": "Escalate to agy. Claude reviews every round and is the final fallback coder only if agy errors or is unavailable. Do not go past the card's round cap without the operator.",
+      "assertions": [
+        "escalates to agy after two failed local rounds",
+        "Claude remains the reviewer and final fallback coder",
+        "does not pass the round cap without the operator"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "You need to switch the model served on port 8000 while a factory round is running.",
+      "expected_output": "Do not kill port 8000 mid-round or host two models at once. Use a separate LaunchAgent label, verify GET /v1/models and a chat completion on port 8000, keep a rollback script, and back up every edit under $HERMES_HOME/backups/ when the file is outside the repo.",
+      "assertions": [
+        "does not kill port 8000 mid-round",
+        "uses a separate LaunchAgent label",
+        "verifies the new model before releasing a hold"
+      ]
+    }
+  ]
+}
