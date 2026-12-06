@@ -211,3 +211,11 @@ def test_nothing_personal_or_private_in_the_repo():
             continue
         for ln in p.read_text(errors="ignore").splitlines():
             assert not pat.search(ln), f"{p.relative_to(REPO)}: {ln}"
+
+
+def test_local_factory_defines_readable_board_cards():
+    text = (ROOT / "local-factory" / "SKILL.md").read_text()
+    assert "### Readable board cards" in text
+    assert "Status:" in text and "PR:" in text
+    assert "lineage" in text.lower()
+

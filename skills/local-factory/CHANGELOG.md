@@ -1,6 +1,14 @@
 # local-factory skill changelog
 
-This published copy is packaged baseline v3 (factory-skills 1.1.0).
+This published copy is packaged baseline v3 (factory-skills 1.1.1).
+
+## Readable board cards — 2026-12-06
+
+Cards on the Hermes kanban board must be human-readable: a plain-language
+title, a 1–3 sentence summary of what and why, a plain status line, and the
+PR link when there is one. The card id stays in the heading or in
+parentheses. `factory-kanban-sync` mirrors that standard onto every factory
+board except lineage boards. Packaged version stays v3; pack version 1.1.1.
 
 ## v3 — 2026-12-03
 

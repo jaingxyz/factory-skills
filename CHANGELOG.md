@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 2026-12-06
+
+- `local-factory`: add the readable board-card standard (plain-language
+  title, short summary, plain status, and PR link). The kanban mirror
+  applies it on every factory board except lineage boards.
+
 ## 1.1.0 — 2026-12-03
 
 - Add `local-factory`, an operator skill for running a local-llm-software-factory

@@ -4,7 +4,7 @@ description: "Operator skill for running a local-llm-software-factory / Hermes s
 license: MIT
 metadata:
   author: Gaurav Jain
-  version: "1.1.0"
+  version: "1.1.1"
   kind: operator
   sources: factory-lessons
 ---
@@ -109,6 +109,18 @@ a switch; it has the boot-out, wait, bootstrap, verify, and rollback order.
 
 - Split work with `python -m factory.s0.cardsize`.
 - At most 4 files and 6 bullets, one concern per card.
+
+### Readable board cards
+
+When creating or splitting a card, give it a plain-language title (what it
+does and why) and a 1–3 sentence Goal, or a heading of the form
+`card-id — short summary`. Keep the card id in the heading. The kanban
+mirror (`factory-kanban-sync`) applies this on every factory board except
+lineage boards: it sets a plain title with the card id in parentheses, and
+writes a body that starts with `Status:` (queued, building on Hermes or
+Claude round N, in review, merged, held and why, or failed and why), then
+the summary, then `PR:` when a pull request exists, then `Card: <id>`. The
+dashboard card face shows the title and the first lines of that body.
 
 ### Per-card sequence
 
