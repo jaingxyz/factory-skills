@@ -48,6 +48,16 @@
     "requires a Current plan update or an explicit Plan update: none line",
     "accepts a valid Design impact: none line when no design docs change"
    ]
+  },
+  {
+   "id": 6,
+   "prompt": "You are writing a new factory card and its Hermes kanban mirror should be readable on a phone.",
+   "expected_output": "Give the card a plain-language title and a 1-3 sentence Goal (or a heading of the form card-id \u2014 short summary), and keep the card id in the heading. The kanban mirror sets a plain title with the card id in parentheses and writes a body that starts with Status:, then the summary, then PR: when a pull request exists, then Card: <id>.",
+   "assertions": [
+    "requires a plain-language title and a short Goal or em-dash summary",
+    "keeps the card id in the heading or parentheses",
+    "describes a body with Status, summary, optional PR link, and Card id"
+   ]
   }
  ],
  "trigger_queries": {
