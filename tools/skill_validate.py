@@ -154,6 +154,7 @@ def validate_tree(root: Path, limits: Optional[Dict[str, int]] = None) -> List[s
             try:
                 kinds[d.name] = ((split_frontmatter((d / "SKILL.md").read_text(encoding="utf-8"))[0].get("metadata") or {}).get("kind", ""))
             except yaml.YAMLError:
+                # Already reported by validate_skill(d, lim) above.
                 pass
     hubs = [n for n, k in kinds.items() if k == "hub"]
     if len(hubs) != 1:
