@@ -2,4 +2,4 @@
 # Regenerate requirements-dev.txt with:
 #   uv pip compile requirements-dev.in --python-version 3.12 --universal --generate-hashes --no-emit-index-url -o requirements-dev.txt
 pytest>=9.2.0
-pyyaml>=6.0.4
+pyyaml>=6.0.5
